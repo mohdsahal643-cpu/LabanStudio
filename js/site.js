@@ -216,15 +216,23 @@ function initializeHero() {
 
 function initializeIntro() {
   const intro = document.querySelector('[data-intro]');
-  if (reducedMotion.matches || typeof intro.showModal !== 'function' || location.hash || document.hidden) return;
-  try {
-    if (sessionStorage.getItem('ls_splash_seen')) return;
-    sessionStorage.setItem('ls_splash_seen', '1');
-  } catch {
+  const replay = intro.hasAttribute('data-replay');
+  if (reducedMotion.matches || typeof intro.showModal !== 'function' || (!replay && location.hash)) return;
+  if (document.hidden) {
+    document.addEventListener('visibilitychange', initializeIntro, {once: true});
     return;
   }
-
   const video = intro.querySelector('video');
+  if (!replay) {
+    const introVersion = video.querySelector('source').dataset.src;
+    try {
+      if (sessionStorage.getItem('ls_splash_seen') === introVersion) return;
+      sessionStorage.setItem('ls_splash_seen', introVersion);
+    } catch {
+      return;
+    }
+  }
+
   let exitTimer;
   function close() { if (intro.open) intro.close(); }
   intro.addEventListener('close', () => {

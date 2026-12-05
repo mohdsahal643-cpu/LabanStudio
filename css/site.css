@@ -4,6 +4,7 @@
 :root {
   --laban-blue:#25abe2; --button-blue:#0c73a6; --ink:#08304a; --sky-tint:#ddf2fb;
   --mist:#f3fafd; --white:#fff; --focus:#ffb400; --focus-edge:#614400;
+  --hero-bg:var(--sky-tint);
   --wave:#addff3; --ticker-blue:#97d7f0; --line:#c6e5f4; --muted:#32566e;
   --tint-berry:#fad3dc; --tint-honey:#fbe6b5;
   --card-shadow:rgb(8 48 74 / .19); --backdrop:rgb(8 48 74 / .52); --whatsapp:#127845;
@@ -59,7 +60,7 @@ p { margin:0; }
 .drawer-close { position:absolute; top:14px; right:14px; width:44px; height:44px; border:1px solid; border-radius:50%; background:none; font:2rem/1 var(--body); }
 .drawer-social { display:table; padding-block:12px; font-weight:700; }
 
-.hero { background:var(--sky-tint); overflow:clip; }
+.hero { background:var(--hero-bg); overflow:clip; }
 .hero-inner { display:grid; justify-items:center; padding:9px 0 35px; }
 .hero-copy { text-align:center; grid-row:2; z-index:1; }
 .hero-copy h1 { max-width:9.2ch; margin-inline:auto; text-wrap:balance; }
@@ -131,12 +132,11 @@ p { margin:0; }
 .footer-social { display:grid; place-items:center; width:44px; height:44px; border:1px solid var(--ink); border-radius:50%; }
 .footer-inner p { flex-basis:100%; border-top:1px solid var(--line); padding-top:15px; font-size:.9rem; color:var(--muted); }
 .floating-order { position:fixed; z-index:3; bottom:max(16px,env(safe-area-inset-bottom)); right:16px; display:grid; place-items:center; width:56px; height:56px; border-radius:50%; background:var(--whatsapp); color:var(--white); box-shadow:0 8px 24px var(--card-shadow); }
-.intro { position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:0; border:0; background:transparent; }
-.intro::backdrop { background:transparent; }
+.intro { position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:0; border:0; background:var(--hero-bg); }
+.intro::backdrop { background:var(--hero-bg); }
 html:has(.intro[open],.drawer[open]) { overflow:hidden; }
 .intro-content { min-height:100%; display:grid; place-items:center; }
 .intro video { width:min(100%,960px); height:auto; }
-.intro-skip { position:absolute; right:max(20px,env(safe-area-inset-right)); bottom:max(20px,env(safe-area-inset-bottom)); background:var(--white); }
 .simple-page { background:var(--mist); }
 .simple-content { display:grid; justify-items:start; gap:24px; padding-block:45px; }
 .simple-content h1 { max-width:14ch; }
